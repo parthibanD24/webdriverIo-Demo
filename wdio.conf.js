@@ -21,7 +21,7 @@ exports.config = {
     // of the config file unless it's absolute.
     //
     specs: [
-        './features/**/*.feature'
+      './features/login.feature'
     ],
 capabilities: [{
   browserName: 'chrome',
@@ -59,15 +59,23 @@ capabilities: [{
     capabilities: [{
         browserName: 'chrome'
     }],
-reporters: [
-  'spec',
-  ['allure', {
-    outputDir: 'allure-results',
-    disableWebdriverStepsReporting: true,
-    disableWebdriverScreenshotsReporting: false,
-    useCucumberStepReporter: true, // <-- IMPORTANT for BDD
-  }]
-],
+  reporters: [
+    'spec',
+    [
+      '@rpii/wdio-html-reporter',
+      {
+        debug: false,
+        outputDir: './html-report',
+        filename: 'report.html',
+        reportTitle: 'WDIO Test Report',
+        showInBrowser: true,
+        collapseTests: false,
+        collapseSuites: false,
+  useOnAfterCommandForScreenshot: true,
+        combineAllSpecs: true
+      }
+    ]
+  ],
 
 
     //
@@ -141,16 +149,28 @@ reporters: [
     // Test reporter for stdout.
     // The only one supported by default is 'dot'
     // see also: https://webdriver.io/docs/dot-reporter
-    afterStep: async function (step, context, { error }) {
-  if (error) {
-    await browser.takeScreenshot();
-  }
-},
+  afterStep: async function (step, context, { error }) {
+    if (error) {
+      const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+      const filepath = `./html-report/screenshots/failure-${timestamp}.png`;
+      const screenshot = await browser.takeScreenshot();
+      const fs = require('fs');
+      const dir = './html-report/screenshots';
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+      fs.writeFileSync(filepath, screenshot, 'base64');
+    }
+  },
 
     // If you are using Cucumber you need to specify the location of your step definitions.
     cucumberOpts: {
         // <string[]> (file/dir) require files before executing features
-       require: ['./features/step-definitions/**/*.js'],
+  require: [
+    './stepsdefinition/given.step.js',
+    './stepsdefinition/when.step.js',
+    './stepsdefinition/then.step.js'
+  ],
        
        format: ['pretty'],
         // <boolean> show full backtrace for errors

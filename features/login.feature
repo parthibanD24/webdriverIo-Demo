@@ -1,12 +1,18 @@
 Feature: The Internet Guinea Pig Website
 
-  Scenario Outline: As a user, I can log into the secure area
+  Scenario Outline: Scenario Outline name: As a user, I can log into the secure area
 
     Given I open the login page
-    # When I login with <username> and <password>
-    # Then I should see a flash message saying <message>
+    When I click on "findBookings"
+    And I click on "crossButton"
+    And I click on "findBookings"
+    And I enter "<text>" in "inputfield"
+    Then I should see "findBookingheader"
+    Then I should see the header "findBookingheader"
 
     Examples:
-      | username | password             | message                        |
-      | tomsmith | SuperSecretPassword! | You logged into a secure area! |
-      | foobar   | barfoo               | Your username is invalid!      |
+      | text     |
+      | parthiban |
+
+
+
