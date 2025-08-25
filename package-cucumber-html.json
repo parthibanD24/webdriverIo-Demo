@@ -1,0 +1,12 @@
+{
+  "name": "cucumber-html-reporter",
+  "version": "1.0.0",
+  "description": "Cucumber HTML Reporter setup for WebdriverIO",
+  "main": "index.js",
+  "scripts": {
+    "generate-report": "node generate-cucumber-html-report.js"
+  },
+  "dependencies": {
+    "cucumber-html-reporter": "^3.0.0"
+  }
+}

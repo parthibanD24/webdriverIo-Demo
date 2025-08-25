@@ -23,13 +23,12 @@ exports.config = {
     specs: [
       './features/login.feature'
     ],
-capabilities: [{
-  browserName: 'chrome',
-  browserVersion: 'latest',
-  'goog:chromeOptions': {
-    args: ['--headless', '--disable-gpu']
-  }
-}],
+    capabilities: [{
+      browserName: 'chrome',
+      'goog:chromeOptions': {
+        args: ['--headless', '--disable-gpu']
+      }
+    }],
     // Patterns to exclude.
     exclude: [
         // 'path/to/excluded/files'
@@ -50,7 +49,7 @@ capabilities: [{
     // and 30 processes will get spawned. The property handles how many capabilities
     // from the same test should run tests.
     //
-    maxInstances: 10,
+  maxInstances: 5,
     //
     // If you have trouble getting all important capabilities together, check out the
     // Sauce Labs platform configurator - a great tool to configure your capabilities:
@@ -62,30 +61,21 @@ capabilities: [{
   reporters: [
     'spec',
     [
-      '@rpii/wdio-html-reporter',
+      'cucumberjs-json',
       {
-        debug: false,
-        outputDir: './html-report',
-        filename: 'report.html',
-        reportTitle: 'WDIO Test Report',
-        showInBrowser: true,
-        collapseTests: false,
-        collapseSuites: false,
-  useOnAfterCommandForScreenshot: true,
-        combineAllSpecs: true
+        jsonFolder: './allure-results',
+        language: 'en',
       }
     ]
   ],
-
-
-    //
+  //
     // ===================
     // Test Configurations
     // ===================
     // Define all options that are relevant for the WebdriverIO instance here
     //
     // Level of logging verbosity: trace | debug | info | warn | error | silent
-    logLevel: 'info',
+  logLevel: 'silent',
     //
     // Set specific log levels per logger
     // loggers:
@@ -112,21 +102,21 @@ capabilities: [{
     // baseUrl: 'http://localhost:8080',
     //
     // Default timeout for all waitFor* commands.
-    waitforTimeout: 10000,
+  waitforTimeout: 7000,
    
     //
     // Default timeout in milliseconds for request
     // if browser driver or grid doesn't send response
-    connectionRetryTimeout: 120000,
+  connectionRetryTimeout: 60000,
     //
     // Default request retries count
-    connectionRetryCount: 3,
+  connectionRetryCount: 2,
     //
     // Test runner services
     // Services take over a specific job you don't want to take care of. They enhance
     // your test setup with almost no effort. Unlike plugins, they don't add new
     // commands. Instead, they hook themselves up into the test process.
-    // services: [],
+  services: [],
     //
     // Framework you want to run your specs with.
     // The following are supported: Mocha, Jasmine, and Cucumber
@@ -190,7 +180,7 @@ capabilities: [{
         // <boolean> fail if there are any undefined or pending steps
         strict: false,
         // <string> (expression) only execute the features or scenarios with tags matching the expression
-        tagExpression: '',
+  tagExpression: '@smoke',
         // <number> timeout for step definitions
         timeout: 60000,
         // <boolean> Enable this config to treat undefined definitions as warnings.
@@ -335,8 +325,14 @@ capabilities: [{
      * @param {Array.<Object>} capabilities list of capabilities details
      * @param {Array.<String>} specs List of spec file paths that ran
      */
-    // after: function (result, capabilities, specs) {
-    // },
+    after: function (result, capabilities, specs) {
+      const { exec } = require('child_process');
+      exec('node generate-cucumber-html-report.js', (err) => {
+        if (!err) {
+          exec('start html-report/cucumber_report.html');
+        }
+      });
+    },
     /**
      * Gets executed right after terminating the webdriver session.
      * @param {object} config wdio configuration object

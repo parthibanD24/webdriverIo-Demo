@@ -1,5 +1,6 @@
 Feature: The Internet Guinea Pig Website
 
+  @smoke
   Scenario Outline: Scenario Outline name: As a user, I can log into the secure area
 
     Given I open the login page
