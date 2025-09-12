@@ -1,4 +1,4 @@
-import getByXpath from './getByXpath';
+import { getByXpath } from './locatorUtils';
 const pageObjects ={
     "userIcom": getByXpath("//span[@class='material-symbols-rounded profile icon-medium icon-white']"),
     "findBookings": getByXpath("//a[@class='click-event-attached'][normalize-space()='Find Bookings']"),

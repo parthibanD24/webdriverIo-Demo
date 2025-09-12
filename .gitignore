@@ -1,3 +1,6 @@
+# Ignore BrowserStack WebdriverIO service logs
+logs/
+logs/bstack-wdio-service.log
 # Node dependencies
 node_modules/
 npm-debug.log
@@ -10,6 +13,24 @@ html-report/
 html-reportscreenshots/
 *.png
 
+# Cucumber JSON output
+cucumber-json/
+
+# BrowserStack logs
+logs/
+logs/bstack-wdio-service.log
+logs/performance-report/
+logs/worker_data/
+
+# Unwanted screenshots
+html-report/screenshots/
+
+# Individual browser HTML reports
+html-report/cucumber_report_*.html
+
+# Error screenshots
+error_screenshot_*.png
+
 # Cucumber HTML report
 cucumber_report.html
 
@@ -20,3 +41,19 @@ cucumber_report.html
 # VS Code settings
 .vscode/
 node_modules
+html-report/suite%20uid/0-0/report.json
+html-report/suite%20uid/0-0/report.html
+html-report/screenshots/0-0/20250822-140809.324/report.html.png
+html-report/screenshots/0-0/20250822-140713.146/report.html.png
+html-report/screenshots/0-0/20250822-140532.371/report.html.png
+html-report/screenshots/0-0/20250822-140145.796/report.html.png
+html-report/screenshots/0-0/20250822-135722.693/report.html.png
+html-report/screenshots/0-0/20250822-135748.416/report.html.png
+html-report/screenshots/failure-2025-08-22T08-38-09-171Z.png
+html-report/screenshots/failure-2025-08-22T08-37-12-831Z.png
+html-report/screenshots/failure-2025-08-22T08-35-32-217Z.png
+html-report/screenshots/failure-2025-08-22T08-31-45-584Z.png
+html-report/screenshots/failure-2025-08-22T08-27-48-293Z.png
+html-report/screenshots/failure-2025-08-22T08-27-22-536Z.png
+html-report/0/0-0/report.json
+html-report/0/0-0/report.html

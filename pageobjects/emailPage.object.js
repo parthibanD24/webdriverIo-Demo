@@ -1,4 +1,4 @@
-import getByXpath from './getByXpath';
+import { getByXpath } from './locatorUtils';
 const pageObjects ={
     "email": getByXpath("//input[@data-cmp-hook-text='find-bookings-input']"),
     "inputfield": getByXpath("//input[@data-cmp-hook-text='find-bookings-input']")
